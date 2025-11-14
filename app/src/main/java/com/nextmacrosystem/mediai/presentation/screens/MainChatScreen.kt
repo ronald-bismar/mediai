@@ -211,93 +211,93 @@ fun MediAIChatScreen(viewModel: ChatViewModel) {
                     item { TypingIndicator() }
                 }
             }
-        }
 
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter),
-            color = Color.White,
-            shadowElevation = 12.dp
-        ) {
-            Row(
+            Surface(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    .fillMaxWidth(),
+                color = Color.White,
+                shadowElevation = 12.dp
             ) {
-                Surface(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(24.dp),
-                    color = BackgroundGray
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Favorite,
-                            contentDescription = "Síntomas",
-                            tint = PrimaryBlue,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        TextField(
-                            value = inputText,
-                            onValueChange = { inputText = it },
-                            modifier = Modifier.weight(1f),
-                            placeholder = {
-                                Text(
-                                    "Describe tus síntomas...",
-                                    color = LightText,
-                                    fontSize = 15.sp
-                                )
-                            },
-                            colors = TextFieldDefaults.colors(
-                                focusedContainerColor = Color.Transparent,
-                                unfocusedContainerColor = Color.Transparent,
-                                disabledContainerColor = Color.Transparent,
-                                focusedIndicatorColor = Color.Transparent,
-                                unfocusedIndicatorColor = Color.Transparent,
-                            ),
-                            maxLines = 4
-                        )
-                    }
-                }
-
-                Surface(
+                Row(
                     modifier = Modifier
-                        .size(56.dp)
-                        .shadow(8.dp, CircleShape),
-                    shape = CircleShape,
-                    color = if (inputText.isNotBlank()) PrimaryBlue else Color(0xFFE5E7EB),
-                    onClick = {
-                        if (inputText.isNotBlank()) {
-
-                            messages = messages + ChatMessage(inputText, true)
-
-                            val userMessage = inputText
-
-                            inputText = ""
-
-                            viewModel.sendMessage(userMessage)
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(24.dp),
+                        color = BackgroundGray
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Favorite,
+                                contentDescription = "Síntomas",
+                                tint = PrimaryBlue,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            TextField(
+                                value = inputText,
+                                onValueChange = { inputText = it },
+                                modifier = Modifier.weight(1f),
+                                placeholder = {
+                                    Text(
+                                        "Describe tus síntomas...",
+                                        color = LightText,
+                                        fontSize = 15.sp
+                                    )
+                                },
+                                colors = TextFieldDefaults.colors(
+                                    focusedContainerColor = Color.Transparent,
+                                    unfocusedContainerColor = Color.Transparent,
+                                    disabledContainerColor = Color.Transparent,
+                                    focusedIndicatorColor = Color.Transparent,
+                                    unfocusedIndicatorColor = Color.Transparent,
+                                ),
+                                maxLines = 4
+                            )
                         }
                     }
-                ) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
+
+                    Surface(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .shadow(8.dp, CircleShape),
+                        shape = CircleShape,
+                        color = if (inputText.isNotBlank()) PrimaryBlue else Color(0xFFE5E7EB),
+                        onClick = {
+                            if (inputText.isNotBlank()) {
+
+                                messages = messages + ChatMessage(inputText, true)
+
+                                val userMessage = inputText
+
+                                inputText = ""
+
+                                viewModel.sendMessage(userMessage)
+                            }
+                        }
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Send,
-                            contentDescription = "Enviar",
-                            tint = if (inputText.isNotBlank()) Color.White else Color(0xFF9CA3AF),
-                            modifier = Modifier.size(24.dp)
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Send,
+                                contentDescription = "Enviar",
+                                tint = if (inputText.isNotBlank()) Color.White else Color(0xFF9CA3AF),
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
                     }
                 }
             }
+
         }
     }
 }
