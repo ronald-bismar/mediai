@@ -77,6 +77,7 @@ fun MediAIChatScreen(viewModel: ChatViewModel) {
             listState.animateScrollToItem(messages.size - 1)}
     }
 
+    // Pantalla principal
     Box(
         modifier = Modifier
             .fillMaxSize()
