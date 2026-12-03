@@ -37,7 +37,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,7 +54,6 @@ import com.nextmacrosystem.mediai.LightText
 import com.nextmacrosystem.mediai.PrimaryBlue
 import com.nextmacrosystem.mediai.VeryLightBlue
 import com.nextmacrosystem.mediai.domain.models.ChatMessage
-import com.nextmacrosystem.mediai.getSimulatedResponse
 import com.nextmacrosystem.mediai.presentation.ChatViewModel
 import com.nextmacrosystem.mediai.presentation.components.ChatBubble
 import com.nextmacrosystem.mediai.presentation.components.TypingIndicator
@@ -70,11 +68,12 @@ fun MediAIChatScreen(viewModel: ChatViewModel) {
     val listState = rememberLazyListState()
 
     LaunchedEffect(state) {
-        if(state is MessageState.Received){
+        if (state is MessageState.Received) {
 
             val receivedMessage = (state as MessageState.Received).chatMessage
             messages = messages + receivedMessage
-            listState.animateScrollToItem(messages.size - 1)}
+            listState.animateScrollToItem(messages.size - 1)
+        }
     }
 
     // Pantalla principal
@@ -298,7 +297,6 @@ fun MediAIChatScreen(viewModel: ChatViewModel) {
                     }
                 }
             }
-
         }
     }
 }
